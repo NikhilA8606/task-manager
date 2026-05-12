@@ -1,0 +1,25 @@
+<h1>Task Manager App</h1>
+<form action="add-task" method="get">
+  <input type="text" placeholder="Enter your task" name="task" />
+  <button type="submit">Add</button>
+</form>
+
+<form action="" method="get">
+  <input type="text" placeholder="Enter your task" name="search" />
+  <button type="submit">Search</button>
+</form>
+
+<h2>Tasks</h2>
+{% for task in tasks %} {{ forloop.counter }} {{task}} 
+<a href="delete-task/{{task.id}}">delete task</a>
+<a href="update-task/{{task.id}}">update task</a> 
+<a href="task-detail/{{task.id}}">detail task</a>
+<a href="complete-task/{{forloop.counter}}">complete</a></br> {% endfor %}
+
+{%for page in paginator.page_range%}
+    <a href="?page={{page}}&search={{request.GET.search}}">{{page}}</a>
+{%endfor%}
+
+
+<h2>Completed Tasks</h2>
+{% for task in completed_tasks %} {{ forloop.counter }} {{task}} </br> {% endfor %}
