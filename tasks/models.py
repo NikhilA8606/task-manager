@@ -7,8 +7,9 @@ class Task(models.Model):
     description = models.TextField()
     completed = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
-    delete = models.BooleanField(default=False)
+    deleted = models.BooleanField(default=False)
     user = models.ForeignKey(User, on_delete=models.CASCADE, null=True, blank=True)
+    priority = models.IntegerField(default=0)
 
     def __str__(self):
         return self.title

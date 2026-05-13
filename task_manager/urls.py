@@ -16,7 +16,9 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from tasks.views import GenericTaskView,GenericCreateTaskView,add_task_view,GenericTaskDeleteView,GenericTaskUpdateView,UserCreateView,UserLoginView,GenericTaskDetailView
+from tasks.views import GenericTaskView, GenericCreateTaskView, add_task_view, GenericTaskDeleteView, \
+    GenericTaskUpdateView, UserCreateView, UserLoginView, GenericTaskDetailView, \
+    GenericCompletedTaskView,GenericCompleteTaskView,GenericAllTaskView
 from django.contrib.auth.views import LogoutView
 
 
@@ -31,7 +33,8 @@ urlpatterns = [
     path('signup', UserCreateView.as_view()),
     path('login', UserLoginView.as_view()),
     path('logout', LogoutView.as_view()),
-    # path('complete-task/<int:index>', complete_task_view),
-    # path("all-tasks",all_tasks_view)
+    path('complete-task/<int:pk>', GenericCompleteTaskView.as_view()),
+    path('completed-tasks', GenericCompletedTaskView.as_view()),
+    path("all-tasks",GenericAllTaskView.as_view()),
     path('tasks', GenericTaskView.as_view())
 ]

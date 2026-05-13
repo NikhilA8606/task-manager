@@ -1,4 +1,106 @@
-<form action="" method="post">
-  {{form.as_p}}{% csrf_token %}
-  <button type="submit">Sign Up</button>
-</form>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Signup - Todo Manager</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: #ffffff;
+        margin: 0;
+        padding: 32px;
+        color: #111;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      h1 {
+        font-size: 22px;
+        font-weight: 800;
+        margin: 0 0 32px 0;
+      }
+      .signup-card {
+        width: 100%;
+        max-width: 340px;
+      }
+      .signup-card h2 {
+        font-size: 16px;
+        font-weight: 600;
+        margin: 0 0 20px 0;
+      }
+      form p {
+        margin: 0 0 16px 0;
+        display: flex;
+        flex-direction: column;
+      }
+      form p label {
+        font-size: 13px;
+        font-weight: 500;
+        color: #222;
+        margin-bottom: 6px;
+      }
+      form input[type="text"],
+      form input[type="password"],
+      form input[type="email"] {
+        width: 100%;
+        padding: 12px 14px;
+        border: none;
+        border-radius: 8px;
+        background: #eef1f6;
+        font-size: 14px;
+        outline: none;
+      }
+      form input:focus {
+        background: #e6eaf2;
+      }
+      .helptext {
+        font-size: 11px;
+        color: #777;
+        margin-top: 6px;
+      }
+      .helptext ul,
+      form ul {
+        margin: 4px 0 0 0;
+        padding-left: 18px;
+        font-size: 11px;
+        color: #777;
+      }
+      form ul.errorlist {
+        list-style: none;
+        padding: 0;
+        color: #e23744;
+      }
+      button[type="submit"] {
+        width: 100%;
+        margin-top: 12px;
+        padding: 12px 14px;
+        border: none;
+        border-radius: 8px;
+        background: #e23744;
+        color: #fff;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button[type="submit"]:hover {
+        background: #cf2c39;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Todo Manager</h1>
+    <div class="signup-card">
+      <h2>Signup</h2>
+      <form action="" method="post">
+        {{ form.as_p }}{% csrf_token %}
+        <button type="submit">Sign Up</button>
+      </form>
+    </div>
+  </body>
+</html>
